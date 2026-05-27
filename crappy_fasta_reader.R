@@ -1,4 +1,4 @@
-read.fasta <- function(x) {
+fasta.interp <- function(x) {
   lines <- readLines(x)
   header_text <- sub(">", "", lines[header_index])
   sequence_index <- grep(">", lines, invert = TRUE)
@@ -13,4 +13,4 @@ read.fasta <- function(x) {
   write.csv(df, file = "header_and_sequence.csv", row.names = FALSE, col.names = TRUE)
 }
 
-read.fasta("tid_1002364_Hafnia_alvei.fna")
+fasta.interp("tid_1002364_Hafnia_alvei.fna")
